@@ -10,3 +10,4 @@ beautifulsoup4==4.14.3
 Pygments==2.19.2
 pillow==12.1.1
 mkdocs-glightbox==0.5.2
+selectolax==1.0.2
