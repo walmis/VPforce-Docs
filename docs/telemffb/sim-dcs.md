@@ -140,11 +140,11 @@ When you restart TelemFFB after completing your DCS-only testing:
 
 Several different spring modes are available. Different options will be available depending on the selection
 
-- **None (Game Managed)** - (Default)
+- **None (Game Managed)** - (Default without the DirectInput Tap)
 
     - No Spring effect is supplied by TelemFFB. The game is left to manage its own spring
 
-- **Game Managed (DirectInput Tap)**
+- **Game Managed (DirectInput Tap)** - (Default while the tap is enabled for DCS)
 
     - The game's own spring, captured by the [DirectInput Tap](dinput-tap.md) and rendered by TelemFFB, with per-axis corrections and gain. Requires the tap to be installed and capturing the device - not available if the wrapper is installed in [FFB-Fix only mode](dinput-tap.md#ffb-fix-only-mode-dcs), which captures nothing. Use **None (Game Managed)** there.
 

@@ -15,7 +15,7 @@ The aircraft class: PropellerAircraft, TurbopropAircraft, JetAircraft, GliderAir
 The master selector for how the centering spring behaves. The available modes depend on the simulator, aircraft class, and device; an MSFS fixed-wing joystick offers different modes than DCS helicopter pedals or a collective. Each mode reveals its own sub-settings, listed below by mode.
 
 - For **MSFS/X-Plane**, the spring modes are the core of the FFB implementation; see [Axis Control & Spring Modes](msfs-xp-axis-spring.md).
-- For **DCS**, the default is the game-managed spring; the override modes are described in the [DCS guide](sim-dcs.md#joystick-spring-mode), including the [pedal modes](sim-dcs.md#pedal-spring-mode).
+- For **DCS**, the default joystick mode is **None (Game Managed)**. While the [DirectInput Tap](dinput-tap.md) is enabled for DCS, it is **Game Managed (DirectInput Tap)**. The [DCS guide](sim-dcs.md#joystick-spring-mode) describes the other modes, including the [pedal modes](sim-dcs.md#pedal-spring-mode).
 - For a **collective**, the modes are *No Spring* and *Hardware Force Trim*; see [Collective Spring Mode](msfs-xp-helicopters.md#collective-spring-mode).
 - **Advanced Dynamic** is configured through its own curve editor; see [Advanced Spring & G-Force Curves](spring-curves.md). The curves can also [follow a telemetry item](spring-curves.md#driving-the-curves-from-a-telemetry-item) in place of airspeed.
 - **Force Trim** (helicopters and gliders) holds the stick where you release the trim button; see [Helicopter Force Trim](msfs-xp-helicopters.md#helicopter-force-trim). Many gliders have a lever-actuated trim system that works the same way, which is why the aileron/elevator force-trim options exist for gliders too.

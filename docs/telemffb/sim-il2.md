@@ -5,7 +5,7 @@
 
 ## The DirectInput Tap
 
-Both IL-2 titles compute their own force feedback: dynamic stick forces and shake effects. The [DirectInput Tap](dinput-tap.md) captures those effects and renders them through TelemFFB, where each effect type gets an enable toggle and a gain, and the game's spring gets per-axis corrections. To render the captured spring, select the **Game Managed (DirectInput Tap)** joystick spring mode.
+Both IL-2 titles compute their own force feedback: dynamic stick forces and shake effects. The [DirectInput Tap](dinput-tap.md) captures those effects and renders them through TelemFFB. Each effect type gets an enable toggle and a gain, and the game's spring gets per-axis corrections. The **Game Managed (DirectInput Tap)** joystick spring mode renders the captured spring. It is the default joystick spring mode while the tap is enabled for the simulator.
 
 ### FFB Pedals in IL-2 Korea
 
