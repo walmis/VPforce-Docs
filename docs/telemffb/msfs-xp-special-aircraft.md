@@ -59,6 +59,8 @@ These use the standard `Helicopter` class, but the default profiles wire the coc
 
 The `SASHelicopter` class provides an SAS/AFCS integration in the HPG style: the stick slowly follows the SEMA actuator positions (subscribed via telemetry overrides), with hands-on detection so the AFCS yields while you fly. The class defaults set Hardware Force Trim on the cyclic and disable ordinary trim following; the AFCS integration moves the stick instead. Requires Axis Control with the cyclic axes unbound in MSFS.
 
+The **Hands On Deadzone** and **Hands Off Deadzone** sliders work as they do for the HPG helicopters. Their handles show the live stick deviation and turn green as the deviation crosses each deadzone. See [HPG Airbus Helicopters](msfs-xp-helicopters.md#hpg-airbus-helicopters-msfs-only).
+
 ## A2A Comanche (PA-24)
 
 A standard `PropellerAircraft`; the special treatment is entirely in the default profile. Its telemetry overrides re-source prop RPM, prop thrust and body accelerations from A2A's Accu-Sim variables, because the standard simvars read stale on this aircraft. The profile also reads the autopilot state from A2A's own variable through the [Custom Autopilot Variable](msfs-xp-trim-following.md#custom-autopilot-variable-msfs) setting. This is the [worked example](telem-overrides.md#a-worked-example) on the Telemetry Overrides page.

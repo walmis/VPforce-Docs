@@ -56,7 +56,7 @@ In the offline editor, most effects can be played on the device at their configu
 
 ![The main window in offline editing mode, with the Offline Editor Setup area above the tabs](images/aircraft-profiles/offline-editor.png){ width="600px" }
 
-Use the selection boxes in the Offline Editor Setup area to select a sim, class, aircraft or user profile to modify.
+Use the selection boxes in the Offline Editor Setup area to select a sim, class, aircraft or user profile to modify. The sim list shows only the sims that are enabled in [System Settings](configuration.md). If no sim is enabled, it shows all of them.
 
 - To modify the default settings for the entire simulator, only select the desired Sim from the pulldown.
 - To modify the class defaults for a given sim, select both the simulator and the class.

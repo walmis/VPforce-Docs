@@ -23,6 +23,10 @@ TelemFFB emulates force trim for the cyclic in MSFS and X-Plane. To use it, set 
 
     - (Optional) Configure a button to reset the trim to center
 
+- **Zero Trim with TR** (MSFS)
+
+    - When enabled, TelemFFB sends `ROTOR_TRIM_RESET` to the sim when you press and release the trim release button. It is disabled by default, except for the HPG and SAS helicopters, which use this event as their trim release. On other aircraft, the event sets the sim's rotor trim to zero, which changes the flight path.
+
 - **Trim Release Damper**
 
     - Enables a dampening effect when the FT button is pressed and held.
@@ -127,7 +131,11 @@ As part of this implementation, there are certain requirements and recommended s
 
     - **Hands On Deadzone**
     - **Hands Off Deadzone**
-    - Each slider shows the live stick deviation and turns green while the deviation is past that deadzone. **Force Mode** replaces both deadzones; see [Force Mode](#force-mode-experimental).
+    - The handle of each slider shows the live stick deviation. The **Hands On Deadzone** handle turns green while the deviation is above the deadzone. The **Hands Off Deadzone** handle turns green while the deviation is below it.
+    - **Force Mode** replaces both deadzones; see [Force Mode](#force-mode-experimental).
+
+    ![The hands deadzone sliders](images/msfs-xp-helicopters/live-deadzone-hpg.png){ width="823px" }
+
 - **Pedals**, under the Force Trim spring mode:
 
     - **Feet On Deadzone**
@@ -218,7 +226,10 @@ The Taog AS365 N2, AS365 F/N, HH65A, and HH65B ship with profiles on the **FFBAp
 - The spring holds each control at the trim position the aircraft publishes, and follows it as the aircraft trims. While the aircraft reports that a control's trim is released, the spring uses the **Trim Release Damper** gain.
 - The aircraft controls trim, trim release, and beep trim. Bind them in MSFS. The class has no Spring Mode and no TelemFFB trim release button.
 - When the aircraft reports a loss of hydraulic assist, TelemFFB plays it through the [Low Hydraulic Pressure Effect](effects-mechanical.md#low-hydraulic-pressure-effect-experimental). Enable that effect to feel it.
-- The fly-through deadzone sliders show the live value for each control. A **Feet On Switch** bound on the pedals sets pedal fly-through in place of the deadzones.
+- The handles of **Fly Through Deadzone** and **Fly Through Release Deadzone** show the live deviation from the trim position. On a device with two axes, they show the larger of the two. The **Fly Through Deadzone** handle turns green while the deviation is above the deadzone. The **Fly Through Release Deadzone** handle turns green while the deviation is below it.
+- A **Feet On Switch** bound on the pedals sets pedal fly-through in place of the deadzones.
+
+![The fly-through deadzone sliders](images/msfs-xp-helicopters/live-fly-through-ffb-api.png){ width="830px" }
 
 The settings are under **Basic Settings**; see [FFB API Spring Gains](effects-basic.md#ffb-api-spring-gains) and the sections after it.
 
