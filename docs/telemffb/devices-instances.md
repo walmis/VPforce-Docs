@@ -67,7 +67,7 @@ A row that holds a `[DI]` device shows a few more controls, because a DirectInpu
 
     The run stops, and says why, when the base does something a mirror or a rotation cannot describe: an axis that reports movement the other way or on the other axis when you push (reverse it with **Invert**, or in the device's software, and run again), a spring that drives the stick to its stop, a push that does not move the stick, or a verification that fails.
 
-- A base TelemFFB knows starts with the correction it needs, shown in the controls without a run. The Brunner CLS-E (USB ids `25BB:00CA`) is the one known base so far. A saved setting always takes precedence over the built-in one.
+- A base TelemFFB knows starts with the correction it needs, shown in the controls without a run. The known bases are the Brunner FFB-G (USB ids `25BB:00CA`) and the Brunner CLS-E MK II yoke (`25BB:00D4`). A saved setting always takes precedence over the built-in one.
 
 Which forces reach the base, and how strong, is set the same way as on a VPforce device: through the aircraft settings and the [effect levels](effect-levels.md).
 
