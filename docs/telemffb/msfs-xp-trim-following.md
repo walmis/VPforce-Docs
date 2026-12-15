@@ -17,7 +17,7 @@ Because neither MSFS nor X-Plane have any concept of force feedback, they treat 
 
 In **Basic Settings**, enable **Trim Following**. **Autopilot Following** can be enabled only while Trim Following is enabled.
 
-![Trim Following settings, showing the X/Y physical and virtual gain sliders, the Use Calibrated Trim Curve toggle, and the Calibrate button](images/msfs-xp-trim-following/settings.png){ width="700px" }
+![Trim Following and Autopilot Following in Basic Settings](images/msfs-xp-trim-following/settings.png){ width="700px" }
 
 ## Trim Following Gains
 
