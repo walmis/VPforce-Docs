@@ -380,6 +380,7 @@ def _report_undocumented_effects():
         and s["prereq"] not in _telemffb_documented_effects   # under a documented group
         and s["name"] not in _telemffb_documented_effects
         and s["sims"]                                  # hidden legacy entries
+        and s["devices"]                               # no device: never loaded
     ]
     for s in sorted(missing, key=lambda s: (s["parentgroup"], s["order"])):
         print(f"[TelemFFB effects] UNDOCUMENTED: {s['parentgroup']}: "

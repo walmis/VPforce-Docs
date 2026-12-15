@@ -46,9 +46,18 @@ Some DCS modules (AV-8B, MiG-19) do not implement native FFB trim following. Thi
 
 ## Pedal Force Trim
 
-<!-- telemffb-effect name=pedal_force_trim_enabled -->
+Pedal force trim is available for helicopters in DCS, MSFS, and X-Plane. To use it, set **Pedal Spring Mode** to **Hardware Force Trim** on the pedals instance. A spring then holds the pedals at their trimmed position.
 
-Enables a static spring on the pedals with a force-trim release button: hold the button, position the pedals, release to lock the new center.
+- **Trim Release Button** - While you hold this button, the pedals move freely. When you let go, the spring holds the pedals where they are.
+- **Trim Reset Button** - Moves the trimmed position back to center.
+- **Trim ⇦** and **Trim ⇨** - While you hold one of these buttons, the trimmed position moves to the left or to the right. They work like a beep trim switch, so you can trim in small steps.
+- **Trim Slew Rate** - How fast **Trim ⇦** and **Trim ⇨** move the pedals. At the default of 200, the pedals take about 20 seconds to move from center to full travel. At 1000, they take about 4 seconds.
+- **Pedal Spring Gain** - The strength of the spring, as a percent of the spring setting in VPforce Configurator.
+- **Use buttons from master device** - Reads the trim buttons from the master device, usually your joystick, instead of from the pedals.
+    - This option is no longer required. TelemFFB can read the button events of the other managed devices automatically, and of any game controller through the [Button Devices](configuration.md#button-devices-tab) settings. TelemFFB keeps the option so that older configurations still work.
+- **Trim Release Damper** - Adds resistance while you hold **Trim Release Button**, so the pedals do not move too freely.
+
+The HPG helicopters and the X-Trident AW109 have their own pedal trim logic, so they do not show **Trim ⇦**, **Trim ⇨**, and **Trim Slew Rate**. See [HPG Airbus Helicopters](msfs-xp-helicopters.md#hpg-airbus-helicopters-msfs-only) and [X-Trident AW109](msfs-xp-helicopters.md#x-trident-aw109-x-plane-only).
 
 ## IL2 Shake Master
 

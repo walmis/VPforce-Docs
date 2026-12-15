@@ -4,7 +4,7 @@ TelemFFB emulates helicopter force trim for both MSFS and X-Plane, and provides 
 
 ## Helicopter Force Trim
 
-Helicopter force trim emulation is supported for both MSFS and X-Plane. To enable this feature of TelemFFB, enable the Force Trim checkbox and then in the sub-settings, configure a button on your joystick to serve as the trim release button.
+TelemFFB emulates force trim for the cyclic in MSFS and X-Plane. To use it, set **Joystick Spring Mode** to **Hardware Force Trim**. Then bind a joystick button to **Force Trim Release Button**.
 
 !!! note
     If you enable force trim, but do not set a button, you will see an error indication for the simulator. Until a button is set, the cyclic falls back to the no-spring behavior, so the aircraft stays controllable. The Trim Release button is **mandatory**, the Trim Reset button is **optional**.
@@ -49,6 +49,8 @@ Helicopter force trim emulation is supported for both MSFS and X-Plane. To enabl
     - You can use 3rd party software such as SPAD.neXt to use a
       hardware switch to toggle `L:TelemFFBHeliFT` for any
       aircraft. This will simulate having a FT enable/disable switch
+
+The pedals have their own force trim, with release, reset, and trim buttons. See [Pedal Force Trim](effects-basic.md#pedal-force-trim).
 
 ## Cyclic Trim Following
 
