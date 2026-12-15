@@ -34,6 +34,8 @@ The tab holds one **card per device role**: joystick, pedals, collective, trim w
     - Select the connected device for the role. Auto-assigned devices appear pre-selected. The card shows the selected device's USB ids (`VID:PID`); the selector is the source of truth, so there is nothing to type.
     - A configured device that is not connected stays in its row, dimmed and marked "not connected". **Save** keeps it.
 
+    ![A joystick row with a device that is not connected](images/devices-instances/device-not-connected.png){ width="650px" }
+
 - **Display name**
 
     - The text shown under the device's icon in the Active Devices panel, up to 14 characters. Leave it blank to show the device's own name. Each device of the joystick card has its own.
@@ -55,6 +57,8 @@ Below the cards, the **Device Settings** area holds each device's per-instance s
 ### DirectInput Devices
 
 A row that holds a `[DI]` device shows additional controls.
+
+![A DirectInput joystick row and a DirectInput collective row](images/devices-instances/di-joystick-collective.png){ width="650px" }
 
 - **FFB Axis** and **Invert** (pedals, collective, and trim wheel) - **FFB Axis** selects the device axis that the role drives. **Auto** uses X for pedals and Y for a collective or trim wheel, if the device can render force on that axis. Otherwise, it uses the first axis that can. **Invert** reverses the position and the forces of that axis, like the axis inversion in VPforce Configurator. The joystick drives X and Y, so its row has no **FFB Axis**.
 
