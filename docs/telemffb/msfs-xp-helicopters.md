@@ -202,6 +202,24 @@ In collaboration with FlyInside, TelemFFB uses vibration variables from the flig
 
 ![](images/msfs-xp-helicopters/flyinside-vibration.png){ width="652px" height="67px" }
 
+## FFB API Helicopters (MSFS Only)
+
+The Helicopter FFB API is a standard set of L:vars that a helicopter add-on can publish for force feedback. The aircraft publishes the position of each trim actuator, the trim release state, and any loss of hydraulic assist. TelemFFB tells the aircraft which controls it drives. It also reports fly-through: you move a control away from its trim position without releasing the trim.
+
+The Taog AS365 N2, AS365 F/N, HH65A, and HH65B ship with profiles on the **FFBApiHelicopter** class. They require the AS365 Dauphin / HH65 Dolphin package 1.2.0 or later.
+
+- The spring holds each control at the trim position the aircraft publishes, and follows it as the aircraft trims. While the aircraft reports that a control's trim is released, the spring uses the **Trim Release Damper** gain.
+- The aircraft controls trim, trim release, and beep trim. Bind them in MSFS. The class has no Spring Mode and no TelemFFB trim release button.
+- When the aircraft reports a loss of hydraulic assist, TelemFFB plays it through the [Low Hydraulic Pressure Effect](effects-mechanical.md#low-hydraulic-pressure-effect-experimental). Enable that effect to feel it.
+- The fly-through deadzone sliders show the live value for each control. A **Feet On Switch** bound on the pedals sets pedal fly-through in place of the deadzones.
+
+The settings are under **Basic Settings**; see [FFB API Spring Gains](effects-basic.md#ffb-api-spring-gains) and the sections after it.
+
+![The Basic Settings of an FFBApiHelicopter joystick](images/msfs-xp-helicopters/ffb-api-settings.png){ width="650px" }
+
+!!! important "Keep the profile's axis settings"
+    The shipped profiles send the axes through the aircraft's own input events, so the aircraft applies its own control response. Do not change their custom axis settings. If the profile does not match the title of your livery, clone the profile. A new profile does not have the input events.
+
 ## X-Trident AW109 (X-Plane Only)
 
 Developed in collaboration with X-Trident, this implementation integrates all four axes with the AW109's AFCS. The cyclic follows the autopilot's trim commands, the collective follows the AFCS in the vertical modes, and the pedals actively track the anti-torque requirement as power and airspeed change, tuned against flight-test observations from a real-world AW109 pilot. Force trim release is supported on all three controls.

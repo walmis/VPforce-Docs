@@ -91,7 +91,7 @@ HPG helicopters: the spring strength applied to the collective while the AFCS/au
 
 <!-- telemffb-effect name=ffb_api_pedal_spring_gain -->
 
-The FFBApiHelicopter class is for an MSFS helicopter that publishes the Helicopter FFB API, such as the Taog AS365 and HH65. The aircraft publishes the position of each trim actuator, and the spring holds the control at that position. These gains set how firmly, in place of the Spring Mode settings, which this class does not have. The pedal gain is 0 by default, as on the stock MSFS helicopter. The collective gain also holds the lever when the aircraft has no collective trim system.
+The FFBApiHelicopter class is for an MSFS helicopter that publishes the Helicopter FFB API, such as the Taog AS365 and HH65. See [FFB API Helicopters](msfs-xp-helicopters.md#ffb-api-helicopters-msfs-only). The aircraft publishes the position of each trim actuator, and the spring holds the control at that position. These gains set how firmly the spring holds. They replace the Spring Mode settings, which this class does not have. The pedal gain is 0 by default, the same as the default MSFS helicopter. The collective gain also holds the lever when the aircraft has no collective trim system.
 
 ## FFB API Trim Release Damper
 
