@@ -83,6 +83,48 @@ MSFS/X-Plane only: TelemFFB is the source of the axis positions the simulator re
 
 HPG helicopters: the spring strength applied to the collective while the AFCS/autopilot commands it. See [HPG Airbus Helicopters](msfs-xp-helicopters.md#hpg-airbus-helicopters-msfs-only).
 
+## FFB API Spring Gains
+
+<!-- telemffb-effect name=ffb_api_cyclic_spring_gain -->
+
+<!-- telemffb-effect name=ffb_api_collective_spring_gain -->
+
+<!-- telemffb-effect name=ffb_api_pedal_spring_gain -->
+
+The FFBApiHelicopter class is for an MSFS helicopter that publishes the Helicopter FFB API, such as the Taog AS365 and HH65. The aircraft publishes the position of each trim actuator, and the spring holds the control at that position. These gains set how firmly, in place of the Spring Mode settings, which this class does not have. The pedal gain is 0 by default, as on the stock MSFS helicopter. The collective gain also holds the lever when the aircraft has no collective trim system.
+
+## FFB API Trim Release Damper
+
+<!-- telemffb-effect name=ffb_api_tr_spring_gain -->
+
+This is the spring gain while the aircraft reports that a control's trim is released. A low value damps the control while you move it to a new position.
+
+## FFB API Fly-Through Deadzones
+
+<!-- telemffb-effect name=ffb_api_fly_through_deadzone -->
+
+<!-- telemffb-effect name=ffb_api_fly_through_release_deadzone -->
+
+Fly-through is moving a control away from its trim position without releasing the trim. TelemFFB reports it to the aircraft for each axis. Fly-through starts past **Fly Through Deadzone** and clears below **Fly Through Release Deadzone**, so set the release value lower. Both are a percent of axis travel, or of device force with **Fly Through Force Mode** enabled.
+
+## FFB API Options
+
+<!-- telemffb-effect name=ffb_api_fly_through_force_mode -->
+
+<!-- telemffb-effect name=ffb_api_individual_fly_through -->
+
+<!-- telemffb-effect name=ffb_api_invert_cyclic_pitch -->
+
+<!-- telemffb-effect name=ffb_api_invert_cyclic_roll -->
+
+<!-- telemffb-effect name=ffb_api_invert_collective -->
+
+<!-- telemffb-effect name=ffb_api_invert_pedals -->
+
+<!-- telemffb-effect name=ffb_api_feet_on_button -->
+
+These settings are in the **FFB API Options** group. **Fly Through Force Mode** needs force telemetry, which only VPforce devices report. Disable **Per-Axis Fly Through** on a cyclic that cannot separate pitch from roll cleanly. The inversions correct an aircraft whose published trim moves the spring center the wrong way. **Invert Collective Trim** is enabled by default, because the API and TelemFFB measure collective travel in opposite directions. A bound **Feet On Switch** replaces the fly-through deadzones for the pedals.
+
 ## HPG Pedal Spring Gain
 
 <!-- telemffb-effect name=hpg_pedal_spring_gain -->

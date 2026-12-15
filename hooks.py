@@ -30,7 +30,7 @@ _SIM_LABEL = {"XPLANE": "XP", "IL2K": "IL2 Korea"}
 _DEVICES = ("joystick", "pedals", "collective", "trimwheel")
 _SKIP_DATATYPES = {"group", "convert"}
 # Settings that exist in defaults.xml but are not yet exposed to users.
-_UNRELEASED_PREFIXES = ("ffb_api_",)
+_UNRELEASED_PREFIXES = ()
 
 _telemffb_settings_cache = None
 _telemffb_groups_cache = None
