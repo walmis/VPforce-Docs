@@ -227,10 +227,10 @@ The settings are under **Basic Settings**; see [FFB API Spring Gains](effects-ba
 
 ## X-Trident AW109 (X-Plane Only)
 
-Developed in collaboration with X-Trident, this implementation integrates all four axes with the AW109's AFCS. The cyclic follows the autopilot's trim commands, the collective follows the AFCS in the vertical modes, and the pedals actively track the anti-torque requirement as power and airspeed change, tuned against flight-test observations from a real-world AW109 pilot. Force trim release is supported on all three controls.
+Developed in collaboration with X-Trident, this implementation integrates all four axes with the AW109's AFCS. The cyclic follows the autopilot's trim commands. The collective follows the AFCS in the vertical modes. The pedals track the anti-torque requirement as power and airspeed change. All three controls have force trim release, through the aircraft's own trim release bindings.
 
 !!! warning "Map your controls in the sim"
-    Unlike other TelemFFB helicopter implementations, the AW109 does not accept external axis control. **Axis Control must remain disabled in TelemFFB** and your cyclic, collective, and pedal axes must be mapped in X-Plane as normal. TelemFFB moves the physical controls; X-Plane reads them.
+    Unlike other TelemFFB helicopter implementations, the AW109 does not accept external axis control. TelemFFB checks **Disable for this device** by default for this class. Keep it checked, and map your cyclic, collective, and pedal axes in X-Plane as normal. TelemFFB moves the physical controls, and X-Plane reads them.
 
 **Aircraft settings (Controls page):**
 
@@ -245,25 +245,26 @@ The AW109's own settings page must be configured to match the TelemFFB integrati
 
 - **Non centering cyclic** must be *checked* when using a Rhino joystick
 - **Non centering pedals** must be *unchecked* when using VPforce FFB pedals; that mode exists for passive, non-centering pedal hardware and works against actively driven pedals
-- **Coll. FT rel. mode** should be set to **Command**, with the same button bound in both X-Plane and TelemFFB's collective force trim configuration
+- Set **Coll. FT rel. mode** to **Command**, and bind the collective's trim release button in X-Plane.
 
-    - Alternatively, set it to **Follow cyclic** and use TelemFFB's *"use buttons from master"* option to trigger it from the joystick's force trim button
+    - Or set it to **Follow cyclic**. The cyclic's trim release then also releases the collective.
 
-- **Pedals FT rel. mode** should be set to **Command** if your pedals have foot switches, with the same button bound in both X-Plane and TelemFFB
-
-    - As with the collective, **Follow cyclic** plus *"use buttons from master"* is the alternative if you have no foot switches
+- Set **Pedals FT rel. mode** to **Command** if your pedals have foot switches, and bind the switches in X-Plane. Otherwise, set it to **Follow cyclic**.
 
 - **Input gain** of **7.0** on pitch, roll, and yaw is recommended for responsive handling with FFB controls
 
 **TelemFFB settings:**
 
+- TelemFFB reads the trim release of each control from the aircraft. Bind the cyclic, collective, and pedal trim release buttons in X-Plane only. TelemFFB has no trim release or trim buttons for this class.
+
 !!! note "About the pedal following"
     The aircraft itself only publishes yaw servo commands when its internal trim demand exceeds the certified thresholds which, in normal flight, is rare. To deliver the pedal activity a real AW109 exhibits, TelemFFB **models the parallel trim actuator** from the aircraft's underlying trim data. It is an approximation built to work around the limited yaw telemetry the aircraft exports
 
-- The pedal following is tuned with two settings (visible when the Force Trim spring mode is active on the pedals instance):
+- The pedal settings are under the Force Trim spring mode of the pedals instance:
 
+    - **Pedal Spring Gain** - the strength of the pedal spring
     - **AFCS Threshold** - how much trim demand accumulates before the pedals move. The default (0.15) gives active, realistic pedals; raising it toward 0.6 reproduces the certified-simulator behavior where the pedals rarely move
     - **AFCS Response Rate** - how quickly the pedals move when they do
 
 !!! note
- With your feet resting on the pedals (force trim release active), the AFCS stops driving them and yaw is yours, the same convention as the real aircraft, which is flown feet-on below roughly 60 knots.
+    With your feet on the pedals and the pedal trim released, you control yaw. The AFCS stops driving the pedals. The real aircraft works the same way. Pilots fly it with their feet on the pedals below about 60 knots.
