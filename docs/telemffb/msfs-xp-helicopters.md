@@ -4,7 +4,7 @@ TelemFFB emulates helicopter force trim for both MSFS and X-Plane, and provides 
 
 ## Helicopter Force Trim
 
-Helicopter force trim emulation is supported for both MSFS and X-Plane. To enable this feature of TelemFFB, enable the Force Trim checkbox and then in the sub-settings, configure a button on your joystick to serve as the trim release button.
+TelemFFB emulates force trim for the cyclic in MSFS and X-Plane. To use it, set **Joystick Spring Mode** to **Hardware Force Trim**. Then bind a joystick button to **Force Trim Release Button**.
 
 !!! note
     If you enable force trim, but do not set a button, you will see an error indication for the simulator. Until a button is set, the cyclic falls back to the no-spring behavior, so the aircraft stays controllable. The Trim Release button is **mandatory**, the Trim Reset button is **optional**.
@@ -22,6 +22,10 @@ Helicopter force trim emulation is supported for both MSFS and X-Plane. To enabl
 - **Force Trim Reset Button**
 
     - (Optional) Configure a button to reset the trim to center
+
+- **Zero Trim with TR** (MSFS)
+
+    - When enabled, TelemFFB sends `ROTOR_TRIM_RESET` to the sim when you press and release the trim release button. It is disabled by default, except for the HPG and SAS helicopters, which use this event as their trim release. On other aircraft, the event sets the sim's rotor trim to zero, which changes the flight path.
 
 - **Trim Release Damper**
 
@@ -49,6 +53,8 @@ Helicopter force trim emulation is supported for both MSFS and X-Plane. To enabl
     - You can use 3rd party software such as SPAD.neXt to use a
       hardware switch to toggle `L:TelemFFBHeliFT` for any
       aircraft. This will simulate having a FT enable/disable switch
+
+The pedals have their own force trim, with release, reset, and trim buttons. See [Pedal Force Trim](effects-basic.md#pedal-force-trim).
 
 ## Cyclic Trim Following
 
@@ -113,19 +119,28 @@ As part of this implementation, there are certain requirements and recommended s
 
 **TelemFFB Settings:**
 
-- **Axis Control** must be enabled.
+- Keep **Disable for this device** unchecked on the joystick and on a VPforce powered collective.
 
-    - This is required for both the Cyclic axes and the Collective axis (if you are using a VPforce powered Collective)
     - You must UNBIND the axes in MSFS
 
-- **Force Trim** must be enabled
+- **Spring Mode** must be **Force Trim**, the default for the HPG profiles.
 
-    - you must also set your force trim binding in the force trim sub-configuration in TelemFFB
+    - Bind **Force Trim Release Button** under it
 
-- **Cyclic**
+- **Cyclic**, under the Force Trim spring mode:
 
-    - **Hands-On Deadzone**
-    - **Hands-Off Deadzone**
+    - **Hands On Deadzone**
+    - **Hands Off Deadzone**
+    - The handle of each slider shows the live stick deviation. The **Hands On Deadzone** handle turns green while the deviation is above the deadzone. The **Hands Off Deadzone** handle turns green while the deviation is below it.
+    - **Force Mode** replaces both deadzones; see [Force Mode](#force-mode-experimental).
+
+    ![The hands deadzone sliders](images/msfs-xp-helicopters/live-deadzone-hpg.png){ width="823px" }
+
+- **Pedals**, under the Force Trim spring mode:
+
+    - **Feet On Deadzone**
+    - **Feet Off Deadzone**
+    - When **Trim Release Button** is bound, the button alone sets feet on and feet off. TelemFFB then hides the two deadzones.
 - **Collective**
 
     - **Collective AP Spring Gain**
@@ -170,9 +185,9 @@ Newer versions of the HPG helicopters have more options that assist with FFB imp
 
 ### Force Mode (Experimental)
 
-Force Mode is an experimental hands on/off detection for the HPG Class aircraft. It needs Rhino firmware v1.0.18 or later.
+Force Mode is an experimental hands on/off detection for the HPG Class aircraft. It needs Rhino firmware v1.0.18 or later. It is under the joystick's Force Trim spring mode. When you enable it, its settings replace the hands-on and hands-off deadzones.
 
-![](images/msfs-xp-helicopters/force-mode.png){ width="488px" height="263px" }
+![The Force Mode settings](images/msfs-xp-helicopters/force-mode.png){ width="847px" }
 
 Force Mode reads the axis force output as a percentage of maximum. That shows whether your hands are on the controls more precisely than stick deflection alone.
 
@@ -192,7 +207,7 @@ Rather than a hard hands-off threshold, it uses a time based hysteresis. This pr
     - Recommended value: 500ms
     - The time, in milliseconds, after hands-on has been triggered, that the force must be ***below*** the force threshold in order to trigger hands-off
 
-- **Debug Logging:**
+- **Force Mode Debug Logging:**
 
     - Logs the hands on/off state on every simulation frame. Useful when fine tuning the threshold value
 
@@ -202,12 +217,36 @@ In collaboration with FlyInside, TelemFFB uses vibration variables from the flig
 
 ![](images/msfs-xp-helicopters/flyinside-vibration.png){ width="652px" height="67px" }
 
+## FFB API Helicopters (MSFS Only)
+
+The Helicopter FFB API is a standard set of L:vars that a helicopter add-on can publish for force feedback. The aircraft publishes the position of each trim actuator, the trim release state, and any loss of hydraulic assist. TelemFFB tells the aircraft which controls it drives. It also reports fly-through: you move a control away from its trim position without releasing the trim.
+
+The Taog AS365 N2, AS365 F/N, HH65A, and HH65B ship with profiles on the **FFBApiHelicopter** class. They require the AS365 Dauphin / HH65 Dolphin package 1.2.0 or later.
+
+- The spring holds each control at the trim position the aircraft publishes, and follows it as the aircraft trims. While the aircraft reports that a control's trim is released, the spring uses the **Trim Release Damper** gain.
+- The aircraft controls trim, trim release, and beep trim. Bind them in MSFS. The class has no Spring Mode and no TelemFFB trim release button.
+- When the aircraft reports a loss of hydraulic assist, TelemFFB plays it through the [Low Hydraulic Pressure Effect](effects-mechanical.md#low-hydraulic-pressure-effect-experimental). Enable that effect to feel it.
+- The handles of **Fly Through Deadzone** and **Fly Through Release Deadzone** show the live deviation from the trim position. On a device with two axes, they show the larger of the two. The **Fly Through Deadzone** handle turns green while the deviation is above the deadzone. The **Fly Through Release Deadzone** handle turns green while the deviation is below it.
+- A **Feet On Switch** bound on the pedals sets pedal fly-through in place of the deadzones.
+- **Fly Through Force Mode** compares the fly-through deadzones with the device force, in place of the deviation from the trim position. It needs force telemetry, which only VPforce devices report. On another device, TelemFFB uses the deviation and shows an error.
+
+![The fly-through deadzone sliders](images/msfs-xp-helicopters/live-fly-through-ffb-api.png){ width="830px" }
+
+![The Fly Through Force Mode setting and its tooltip](images/msfs-xp-helicopters/ffb-api-force-mode.png){ width="507px" }
+
+The settings are under **Basic Settings**; see [FFB API Spring Gains](effects-basic.md#ffb-api-spring-gains) and the sections after it.
+
+![The Basic Settings of an FFBApiHelicopter joystick](images/msfs-xp-helicopters/ffb-api-settings.png){ width="650px" }
+
+!!! important "Keep the profile's axis settings"
+    The shipped profiles send the axes through the aircraft's own input events, so the aircraft applies its own control response. Do not change their custom axis settings. If the profile does not match the title of your livery, clone the profile. A new profile does not have the input events.
+
 ## X-Trident AW109 (X-Plane Only)
 
-Developed in collaboration with X-Trident, this implementation integrates all four axes with the AW109's AFCS. The cyclic follows the autopilot's trim commands, the collective follows the AFCS in the vertical modes, and the pedals actively track the anti-torque requirement as power and airspeed change, tuned against flight-test observations from a real-world AW109 pilot. Force trim release is supported on all three controls.
+Developed in collaboration with X-Trident, this implementation integrates all four axes with the AW109's AFCS. The cyclic follows the autopilot's trim commands. The collective follows the AFCS in the vertical modes. The pedals track the anti-torque requirement as power and airspeed change. All three controls have force trim release, through the aircraft's own trim release bindings.
 
 !!! warning "Map your controls in the sim"
-    Unlike other TelemFFB helicopter implementations, the AW109 does not accept external axis control. **Axis Control must remain disabled in TelemFFB** and your cyclic, collective, and pedal axes must be mapped in X-Plane as normal. TelemFFB moves the physical controls; X-Plane reads them.
+    Unlike other TelemFFB helicopter implementations, the AW109 does not accept external axis control. TelemFFB checks **Disable for this device** by default for this class. Keep it checked, and map your cyclic, collective, and pedal axes in X-Plane as normal. TelemFFB moves the physical controls, and X-Plane reads them.
 
 **Aircraft settings (Controls page):**
 
@@ -222,25 +261,26 @@ The AW109's own settings page must be configured to match the TelemFFB integrati
 
 - **Non centering cyclic** must be *checked* when using a Rhino joystick
 - **Non centering pedals** must be *unchecked* when using VPforce FFB pedals; that mode exists for passive, non-centering pedal hardware and works against actively driven pedals
-- **Coll. FT rel. mode** should be set to **Command**, with the same button bound in both X-Plane and TelemFFB's collective force trim configuration
+- Set **Coll. FT rel. mode** to **Command**, and bind the collective's trim release button in X-Plane.
 
-    - Alternatively, set it to **Follow cyclic** and use TelemFFB's *"use buttons from master"* option to trigger it from the joystick's force trim button
+    - Or set it to **Follow cyclic**. The cyclic's trim release then also releases the collective.
 
-- **Pedals FT rel. mode** should be set to **Command** if your pedals have foot switches, with the same button bound in both X-Plane and TelemFFB
-
-    - As with the collective, **Follow cyclic** plus *"use buttons from master"* is the alternative if you have no foot switches
+- Set **Pedals FT rel. mode** to **Command** if your pedals have foot switches, and bind the switches in X-Plane. Otherwise, set it to **Follow cyclic**.
 
 - **Input gain** of **7.0** on pitch, roll, and yaw is recommended for responsive handling with FFB controls
 
 **TelemFFB settings:**
 
+- TelemFFB reads the trim release of each control from the aircraft. Bind the cyclic, collective, and pedal trim release buttons in X-Plane only. TelemFFB has no trim release or trim buttons for this class.
+
 !!! note "About the pedal following"
     The aircraft itself only publishes yaw servo commands when its internal trim demand exceeds the certified thresholds which, in normal flight, is rare. To deliver the pedal activity a real AW109 exhibits, TelemFFB **models the parallel trim actuator** from the aircraft's underlying trim data. It is an approximation built to work around the limited yaw telemetry the aircraft exports
 
-- The pedal following is tuned with two settings (visible when the Force Trim spring mode is active on the pedals instance):
+- The pedal settings are under the Force Trim spring mode of the pedals instance:
 
+    - **Pedal Spring Gain** - the strength of the pedal spring
     - **AFCS Threshold** - how much trim demand accumulates before the pedals move. The default (0.15) gives active, realistic pedals; raising it toward 0.6 reproduces the certified-simulator behavior where the pedals rarely move
     - **AFCS Response Rate** - how quickly the pedals move when they do
 
 !!! note
- With your feet resting on the pedals (force trim release active), the AFCS stops driving them and yaw is yours, the same convention as the real aircraft, which is flown feet-on below roughly 60 knots.
+    With your feet on the pedals and the pedal trim released, you control yaw. The AFCS stops driving the pedals. The real aircraft works the same way. Pilots fly it with their feet on the pedals below about 60 knots.

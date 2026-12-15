@@ -306,13 +306,19 @@ Before telemetry arrives, the tab shows **Waiting for data...** and which simula
 
 #### Telemetry
 
-The telemetry table has one row for each telemetry item, with its **Key** and **Value**. Values that can be negative always show a sign, so the digits do not move when a value changes between positive and negative.
+The telemetry table has one row for each telemetry item, with its **Key**, **Value**, and **Unit**. Values that can be negative show a sign even when they are positive, so the digits stay in place when the sign changes.
 
 To copy telemetry, select cells or rows and press **Ctrl+C**.
 
 **Favorites:** click the star at the left of a row to mark that item as a favorite. Click the star again to remove it. Select **Favorites** in the header to show only your favorites. Your favorites are the same for all of your devices, and TelemFFB keeps them between sessions.
 
 ![The telemetry table with Favorites ticked, showing only the starred items](images/ui-overview/monitor-favorites.png){ width="398px" }
+
+**Units:** a unit with a chevron can be shown in other units. Click it to choose one, for example knots instead of meters per second. In the menu, **(reported)** marks the unit that the simulator sends. The choice changes only what the Monitor shows, not the value that the effects use. Like your favorites, your unit choices apply to all devices, and TelemFFB keeps them between sessions.
+
+A **%/100** unit is a fraction, where 1.0 means 100%.
+
+![The unit menu](images/ui-overview/monitor-units.png){ width="600px" }
 
 #### Active Effects
 

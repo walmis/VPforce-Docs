@@ -140,11 +140,11 @@ When you restart TelemFFB after completing your DCS-only testing:
 
 Several different spring modes are available. Different options will be available depending on the selection
 
-- **None (Game Managed)** - (Default)
+- **None (Game Managed)** - (Default without the DirectInput Tap)
 
     - No Spring effect is supplied by TelemFFB. The game is left to manage its own spring
 
-- **Game Managed (DirectInput Tap)**
+- **Game Managed (DirectInput Tap)** - (Default while the tap is enabled for DCS)
 
     - The game's own spring, captured by the [DirectInput Tap](dinput-tap.md) and rendered by TelemFFB, with per-axis corrections and gain. Requires the tap to be installed and capturing the device - not available if the wrapper is installed in [FFB-Fix only mode](dinput-tap.md#ffb-fix-only-mode-dcs), which captures nothing. Use **None (Game Managed)** there.
 
@@ -161,37 +161,44 @@ Several different spring modes are available. Different options will be availabl
 
 ## Pedal Spring Mode
 
-DCS does not natively support FFB pedals. TelemFFB has implemented basic FFB capabilities.
+DCS does not send force feedback to pedals, so TelemFFB makes the pedal forces itself.
 
-The following modes are supported:
+The modes depend on the aircraft type. Helicopters offer only **None (Game Managed)**, **No Spring (Free Floating)**, **Static Spring**, and **Hardware Force Trim**.
 
 - **None (Game Managed)**
 
-    - Do not use. DCS does not send pedal FFB, so pedals will have no centering force.
+    - Do not use. With this mode, because DCS does not natively support FFB pedals, the pedals may recieve the FFB commands meant for the joystick axes as DCS broadcasts the FFB commands to all connected FFB devices.
 
-- **No Spring** (Helicopter default)
+- **No Spring (Free Floating)** - Helicopter default
 
-    - A "zero gain" spring effect will be started to override the game spring effect
+    - TelemFFB starts a spring with zero gain, so the pedals move freely.
 
-- **Static Spring (Jet default)**
+- **Static Spring** - Jet default
 
-    - A configurable static gain spring effect will be started.
+    - TelemFFB starts a spring with a fixed gain.
 
-- **Dynamic Spring (Prop/Turboprop default)**
+- **Dynamic Spring** - Prop/Turboprop default
 
-    - A spring effect will be started that stiffens as airspeed increases. The speed range at which the spring stiffens is pre-defined based on published aircraft speed envelope data
+    - The spring gets stiffer as airspeed increases. TelemFFB sets the speed range from published speed data for the aircraft.
 
-- **Dynamic w/ Custom Speeds**
+- **Dynamic with Custom Speeds**
 
-    - Same as Dynamic but with configurable speed ranges
+    - Same as **Dynamic Spring**, but you set the speed range.
 
 - **Advanced Dynamic**
 
     - See [Advanced Spring & G-Force Curves](spring-curves.md)
 
+- **Hardware Force Trim** - Helicopters only
+
+    - A spring holds the pedals at a trimmed position. You move that position with release, reset, and trim buttons. See [Pedal Force Trim](effects-basic.md#pedal-force-trim).
+    - In the UH-1 and the OH-58, the cockpit force trim switch also controls the pedal force trim. When you disable the switch, the pedals move freely.
+
 In Dynamic Spring mode, the pedal force builds from the *Pedal Spring Gain* setting: the first 25% of the force accumulates between 0 and the aircraft's V~S~ (stall) speed, and the remaining 75% between V~S~ and V~NE~. All of the DCS warbirds have default V-speed values built into the application; the V-speeds and gains can be overridden per aircraft in the **Advanced Pedal Mode Settings** (Stall Speed V~S~, V~S~ Gain, Never Exceed Speed V~NE~, V~NE~ Gain).
 
-**Pedal trimming** is supported for fixed-wing aircraft that have rudder trimmers (default ON for propeller and jet aircraft). Helicopter pedal trimming is not supported: the "instant trim" options in the sims produce a double-input effect that cannot be reconciled with FFB trim following, and modules like the Mi-24 emulate a foot microswitch whose modes do not integrate with it either. In practice this does not matter; helicopters default to the springless pedal mode, which makes pedal trimming unnecessary.
+**Pedal Trimming** moves the pedals with the rudder trim of a fixed-wing aircraft. It is enabled by default for propeller and jet aircraft.
+
+Helicopter pedals do not follow the sim's rudder trim. The "instant trim" options in DCS move the pedals a second time, and the foot switch of the Mi-24 does not fit with trim following either. Use **Hardware Force Trim** to trim the pedals instead.
 
 ## Collective Spring Mode
 

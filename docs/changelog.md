@@ -1,4 +1,22 @@
 # Changelog
+- **December 15, 2026:**
+
+    - Added **[FFB API Helicopters](telemffb/msfs-xp-helicopters.md#ffb-api-helicopters-msfs-only)** for the Taog AS365 and HH65 in MSFS, and their settings in the effects reference, from [FFB API Spring Gains](telemffb/effects-basic.md#ffb-api-spring-gains) to [FFB API Options](telemffb/effects-basic.md#ffb-api-options)
+    - [Trim & Autopilot Following](telemffb/msfs-xp-trim-following.md#enabling-the-feature) and [Automatic Trim Calibration](telemffb/msfs-xp-trim-calibration.md) describe the settings in their new place in Basic Settings, and the effects reference has a new [Trim Following and Autopilot Following](telemffb/effects-basic.md#trim-following-and-autopilot-following) entry
+    - Updated the [HPG](telemffb/msfs-xp-helicopters.md#hpg-airbus-helicopters-msfs-only) section for the hands and feet deadzones in the Force Trim group, a bound pedal **Trim Release Button**, and [Force Mode](telemffb/msfs-xp-helicopters.md#force-mode-experimental), with new screenshots
+    - The HPG, [Simfocus Bell 407](telemffb/msfs-xp-special-aircraft.md#simfocus-bell-407), and FFB API deadzone sliders show the live deviation, with screenshots
+    - The [X-Trident AW109](telemffb/msfs-xp-helicopters.md#x-trident-aw109-x-plane-only) reads the trim release from the aircraft's own bindings
+    - Added **[Pedal Force Trim](telemffb/effects-basic.md#pedal-force-trim)** for helicopters in DCS, MSFS, and X-Plane, with the **Trim ⇦**, **Trim ⇨**, and **Trim Slew Rate** settings. The DCS [Pedal Spring Mode](telemffb/sim-dcs.md#pedal-spring-mode) list includes the helicopter modes
+    - Added **Zero Trim with TR** to [Helicopter Force Trim](telemffb/msfs-xp-helicopters.md#helicopter-force-trim)
+    - The joystick spring mode defaults to the DirectInput Tap mode while the tap is enabled for a sim, in [The DirectInput Tap](telemffb/dinput-tap.md#rendering-the-games-spring) and the [DCS](telemffb/sim-dcs.md#joystick-spring-mode), IL-2, and BMS guides
+    - Updated **[DirectInput Devices](telemffb/devices-instances.md#directinput-devices)** for the axis inversion, the spring and direction corrections, Detect on any role, and **Limit Simultaneous Effects**, with a screenshot. The known bases are now the Brunner FFB-G and the CLS-E MK II yoke
+    - A configured device that is not connected stays on the [Devices tab](telemffb/devices-instances.md#the-devices-tab), and [Device Problems](telemffb/troubleshooting.md#device-problems) covers a device that is not connected and HidHide
+    - Added **[Comparing Profiles](telemffb/aircraft-profiles.md#comparing-profiles)**, and rewrote the [Profile Manager](telemffb/aircraft-profiles.md#profile-manager) introduction and [Managing Profiles](telemffb/aircraft-profiles.md#managing-profiles) as one list of buttons
+    - Added the **Unit** column to the [Monitor tab](telemffb/ui-overview.md#telemetry), with a screenshot
+    - The [Offline Editor](telemffb/settings-model.md#offline-editor) lists only the sims that are enabled in System Settings
+    - The [Spring Mode](telemffb/effects-basic.md#spring-mode) entry links to the DirectLink documentation for **MOZA Force Sensing**
+    - Updated the effects reference tables from the current TelemFFB defaults
+
 - **October 19, 2026:**
 
     - [Trim & Autopilot Following](telemffb/msfs-xp-trim-following.md#autopilot-following): the [Custom Autopilot Variable](telemffb/msfs-xp-trim-following.md#custom-autopilot-variable-msfs), [Custom Follow Variables](telemffb/msfs-xp-trim-following.md#custom-follow-variables-msfs) and [Disconnect Autopilot on Override](telemffb/msfs-xp-trim-following.md#disconnect-autopilot-on-override-msfs) sections now cover X-Plane, with the dataref defaults and the Disconnect Command

@@ -99,7 +99,7 @@ FFB-Fix only mode installs no capture rules, so everything the tap makes possibl
 - No per-effect enable toggles or gain sliders for the game's effects.
 - No axis corrections for the game's spring, and no live force readout.
 - The game's effects do not appear in the effects monitor.
-- **Joystick Spring Mode** must stay on a TelemFFB mode or **None (Game Managed)**. **Game Managed (DirectInput Tap)** needs a tap that is capturing the device, and in this mode nothing is captured.
+- **Joystick Spring Mode** must stay on a TelemFFB mode or **None (Game Managed)**. **Game Managed (DirectInput Tap)** needs a tap that is capturing the device, and in this mode nothing is captured. **None (Game Managed)** stays the default in this mode.
 
 TelemFFB's own telemetry-driven effects are unaffected and continue to work.
 
@@ -123,13 +123,13 @@ What the panel reports is read back from `dinput8.ini` itself, not from the togg
 
 ## Rendering the Game's Spring
 
-The tap relays the game's spring, but rendering it is a per-aircraft choice. On the **Settings** tab, set **Joystick Spring Mode** to **Game Managed (DirectInput Tap)**.
+The tap relays the game's spring, and the **Game Managed (DirectInput Tap)** spring mode renders it. While the tap is enabled for a simulator, this mode is the default **Joystick Spring Mode** in that simulator. A spring mode that you set yourself still applies, **None (Game Managed)** included.
 
 ![](images/dinput-tap/spring-mode.png){ width="450px" }
 
 For IL-2 Korea pedals, set **Pedal Spring Mode** to the same mode on the pedals instance. IL-2 Sturmovik's pedal list does not offer it, because Great Battles has no pedal force feedback.
 
-You do not have to select the mode aircraft by aircraft. Set it at the **simulator or aircraft-class level** with the [offline settings editor](settings-model.md#offline-editor), and it becomes the default spring mode for every aircraft in that simulator or class. Individual aircraft can still override it. Setting a class or sim-wide value also works from a loaded aircraft: right-click the **x** icon on the setting and promote it, as described in [How Settings Work](settings-model.md#reading-the-settings-tab).
+You do not have to select the pedal mode aircraft by aircraft. Set it at the **simulator or aircraft-class level** with the [offline settings editor](settings-model.md#offline-editor). It then becomes the default spring mode for every aircraft in that simulator or class. Individual aircraft can still override it. You can also set a class or sim-wide value from a loaded aircraft. Right-click the **x** icon on the setting and promote it, as described in [How Settings Work](settings-model.md#reading-the-settings-tab).
 
 Selecting the mode reveals two groups:
 

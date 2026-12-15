@@ -30,7 +30,7 @@ _SIM_LABEL = {"XPLANE": "XP", "IL2K": "IL2 Korea"}
 _DEVICES = ("joystick", "pedals", "collective", "trimwheel")
 _SKIP_DATATYPES = {"group", "convert"}
 # Settings that exist in defaults.xml but are not yet exposed to users.
-_UNRELEASED_PREFIXES = ("ffb_api_",)
+_UNRELEASED_PREFIXES = ()
 
 _telemffb_settings_cache = None
 _telemffb_groups_cache = None
@@ -380,6 +380,7 @@ def _report_undocumented_effects():
         and s["prereq"] not in _telemffb_documented_effects   # under a documented group
         and s["name"] not in _telemffb_documented_effects
         and s["sims"]                                  # hidden legacy entries
+        and s["devices"]                               # no device: never loaded
     ]
     for s in sorted(missing, key=lambda s: (s["parentgroup"], s["order"])):
         print(f"[TelemFFB effects] UNDOCUMENTED: {s['parentgroup']}: "

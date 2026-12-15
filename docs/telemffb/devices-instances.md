@@ -32,14 +32,13 @@ The tab holds one **card per device role**: joystick, pedals, collective, trim w
 - **Device selector**
 
     - Select the connected device for the role. Auto-assigned devices appear pre-selected. The card shows the selected device's USB ids (`VID:PID`); the selector is the source of truth, so there is nothing to type.
+    - A configured device that is not connected stays in its row, dimmed and marked "not connected". **Save** keeps it.
+
+    ![A joystick row with a device that is not connected](images/devices-instances/device-not-connected.png){ width="650px" }
 
 - **Display name**
 
-    - The text shown under the device's icon in the main window, up to 14 characters. Leave it blank to show the device's own name. Each device of the joystick card has its own.
-
-- **Display name**
-
-    - The text shown under the device's icon in the Active Devices panel, up to 14 characters. Leave it blank to show the device's own name, as set in VPforce Configurator.
+    - The text shown under the device's icon in the Active Devices panel, up to 14 characters. Leave it blank to show the device's own name. Each device of the joystick card has its own.
 
 - **Master instance marker**
 
@@ -57,19 +56,46 @@ Below the cards, the **Device Settings** area holds each device's per-instance s
 
 ### DirectInput Devices
 
-A row that holds a `[DI]` device shows a few more controls, because a DirectInput base has no VPforce Configurator to set them in.
+A row that holds a `[DI]` device shows additional controls.
 
-- **FFB Axis** and **Invert** (pedals, collective and trim wheel) - which of the device's force feedback axes the role drives. **Auto** uses the role's own axis when the device has it, otherwise the first axis that can render force. **Invert** reverses the axis, forces and position both, as reversing the axis in VPforce Configurator does. The joystick drives X and Y and has no choice to make.
+![A DirectInput joystick row and a DirectInput collective row](images/devices-instances/di-joystick-collective.png){ width="650px" }
 
-- **Forces: Mirror X**, **Mirror Y** and **Rotation** - how the base renders the forces TelemFFB sends. Some bases play a force the opposite way, or turned by 90 degrees, while their position reads correctly. A mirror reverses the forces on one axis without touching the position; the rotation turns the direction of pushes and vibrations by 0, 90, 180 or 270 degrees. With nothing set, the forces go to the base as they are.
+- **FFB Axis** and **Invert** (pedals, collective, and trim wheel) - **FFB Axis** selects the device axis that the role drives. **Auto** uses X for pedals and Y for a collective or trim wheel, if the device can render force on that axis. Otherwise, it uses the first axis that can. **Invert** reverses the position and the forces of that axis, like the axis inversion in VPforce Configurator. The joystick drives X and Y, so its row has no **FFB Axis**.
 
-- **Detect...** - measures the base and fills in the three controls. Run it from the master instance, on the device the master is connected to. If a simulator is connected, TelemFFB pauses its telemetry for the run. The run has four stages, with a prompt for each: an input check (push the stick forward, then right, and let go), a light spring on each axis, two light pushes against a centering spring, and a verification of the result. Keep your hands off the stick except when a prompt asks for a push. At the end, the controls show the correction, and **Save** applies it.
+- **Axes: Invert X** and **Invert Y** (joystick) - reverse an axis that the device reads the wrong way. Position and forces both reverse. The simulator reads the device directly, so also invert the axis in the simulator's control settings.
 
-    The run stops, and says why, when the base does something a mirror or a rotation cannot describe: an axis that reports movement the other way or on the other axis when you push (reverse it with **Invert**, or in the device's software, and run again), a spring that drives the stick to its stop, a push that does not move the stick, or a verification that fails.
+- **Springs** and **Directions** - how the base renders the forces that TelemFFB sends. Some bases render a spring or a push the wrong way while their position reads correctly. The springs and the pushes can be wrong independently, so each has its own correction:
 
-- A base TelemFFB knows starts with the correction it needs, shown in the controls without a run. The Brunner CLS-E (USB ids `25BB:00CA`) is the one known base so far. A saved setting always takes precedence over the built-in one.
+    - Joystick: **Springs: Mirror X** and **Mirror Y** reverse the springs on one axis. **Directions: Reflect** swaps the fore and aft directions of pushes and vibrations. The rotation then turns their direction by 0, 90, 180, or 270 degrees.
+    - Pedals, collective, and trim wheel: **Springs: Mirror** reverses the springs on the role's axis. **Directions: Reverse** reverses its pushes and vibrations.
 
-Which forces reach the base, and how strong, is set the same way as on a VPforce device: through the aircraft settings and the [effect levels](effect-levels.md).
+    With nothing set, the forces go to the base unchanged.
+
+- **Limit Simultaneous Effects** - the largest number of effects that TelemFFB creates on the device at the same time. Use it for a base with a small effect pool. When TelemFFB reaches the limit, a new effect replaces an effect of lower priority. The tooltip lists the priorities. If the driver crashes when TelemFFB creates an effect, TelemFFB limits the device to the number of effects it already has. This limit lasts for the rest of the session. The log then suggests that you set **Limit Simultaneous Effects**.
+
+- **Detect...** - measures the base and sets the axis inversion, the springs, and the directions. It runs on the device this instance holds. It opens any other DirectInput device for the run, unless another TelemFFB instance holds it. If a simulator is connected, TelemFFB pauses its telemetry for the run. A joystick run has four stages, each with a prompt:
+
+    1. An input check: push the stick forward, then right, and let go.
+    2. A light spring on each axis.
+    3. Two light pushes against a centering spring.
+    4. A verification of the result.
+
+    Pedals, a collective, and a trim wheel run the stages on the role's own axis. Keep your hands off the device except when a prompt asks for a push. At the end, the controls show the correction, and **Save** applies it.
+
+    An axis that reads the wrong way does not stop the run: Detect sets **Invert** and continues. The run stops, and says why, when the base does something that these corrections cannot describe:
+
+    - A spring moves the other axis, or drives the stick to its stop.
+    - A push does not move the stick.
+    - The verification fails.
+
+- **Known bases** - TelemFFB has built-in corrections for these bases, so they need no Detect run. The controls show the built-in values.
+
+    - Brunner FFB-G (USB ids `25BB:00CA`)
+    - Brunner CLS-E MK II yoke (USB ids `25BB:00D4`). The yoke also has a built-in limit of 10 simultaneous effects.
+
+    A value that you save replaces the built-in one.
+
+As on a VPforce device, the aircraft settings and the [effect levels](effect-levels.md) control which effects reach the base and their strength.
 
 ## Multiple Joysticks (MSFS & X-Plane)
 

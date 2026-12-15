@@ -17,14 +17,16 @@ See [Device/Instance Status Indications](ui-overview.md#device-status) for detai
 The device icons show the state of each device, in the **Active Devices** panel or wherever you [chose to show them](ui-overview.md#device-panel):
 
 - **Yellow** - the device dropped off. TelemFFB retries on its own and recovers when the device returns, on the same USB port or a different one.
-- **Red** - the configured device was not found at startup, or the instance has an error. Check the USB connection and the device's power. TelemFFB picks the device up as soon as it appears; a restart is not needed.
-- **Grey** - no device is configured for that role. See [Devices and Instances](devices-instances.md).
+- **Red** - the configured device is not connected, or the instance has an error. If the device is not connected, the icon's tooltip says **Device not connected - retrying...**. Check the USB connection and the device's power. TelemFFB opens the device as soon as it appears, so you do not need to restart.
+- **Gray** - no device is configured for that role. See [Devices and Instances](devices-instances.md).
+
+If the device is connected but TelemFFB cannot open it, TelemFFB shows the **Cannot connect to FFB device** dialog.
+
+If you use HidHide, make sure that TelemFFB can see your devices. HidHide hides the devices on its list from every program except the ones it allows. Add TelemFFB to its allowed applications, or remove the device from the hidden list. When the HidHide service is running, the log says so after the list of devices, and again for a device that is not connected.
 
 If the effects on a device feel weak or are missing while its icon is green, look at the icon's badges before anything else. A red crossed speaker means the device is muted; an amber bar chart means one of its effect levels is below 100%. Hover your mouse over the icon for the values, and see [Effect Levels & Mute](effect-levels.md).
 
 After a power cycle the firmware has lost everything it held in memory. TelemFFB sends the active VPforce Configurator profile, the gain overrides and the deadzone again. See [Device recovery](devices-instances.md#device-recovery).
-
-If another VPforce device is connected while the configured one is missing, TelemFFB asks once whether to use that device instead.
 
 ## Simulator Connection Problems
 

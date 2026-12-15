@@ -141,78 +141,57 @@ After you finish, the new profile names the aircraft at once. The other aircraft
 
 ## Profile Manager
 
-TelemFFB supports multiple settings profiles for any given aircraft, all centrally managed through the Profile Manager.
+TelemFFB can store multiple settings profiles for one aircraft. In the Profile Manager, you can view, manage, and activate all of your profiles in one place.
 
-In the main window of the profile manager is a tree list of all of the built-in default, user created default and individual profiles. Built-in profiles are fixed and can not be deleted, exported or modified. They can be cloned into new profiles, but the original built-in settings will be retained in the built-in profile.
-
-Only aircraft for simulators that are enabled in the ***system settings*** will be shown in the list.
+The list includes only the simulators that are enabled in [System Settings](configuration.md).
 
 ![](images/aircraft-profiles/profile-manager.png){ width="568px" height="565px" }
 
-There is a series of radio buttons that will change the scope of the displayed profiles.
+Use the options below the list to filter which profiles it shows.
 
 ![](images/aircraft-profiles/profile-manager-context.png){ width="390px" height="120px" }
 
-- **Active\\Inactive checkboxes**
+- **Active** and **Inactive** - Show active profiles, inactive profiles, or both. The active profile is the one TelemFFB uses when the aircraft loads.
+- **Show All** - Shows all built-in and user profiles.
+- **Show Built-in Profiles** - Shows only the built-in profiles.
+- **Show User Profiles** - Shows only the aircraft and profiles that you created.
+- **Show Currently Loaded Aircraft Only** - Shows only the profiles for the aircraft that is loaded now.
 
-    - Filter the list of profiles to show Active, Inactive or both. The active profile is the profile that will be used when the aircraft is loaded in a simulator
+Each profile has one of three types, shown in the **Type** column:
 
-- **Show All**
-    - Displays all built-in and user default profiles
-- **Show Built-in**
-    - Displays only the built-in profiles
-- **Show User**
-    - Displays only user created aircraft and user profiles
-- **Show Currently Loaded Aircraft**
-    - If an aircraft is currently loaded in TelemFFB, this shows only profiles related to that specific aircraft
-
-The profile types are as follows:
-
-- **Built-in**
-
-    - Built-in profiles are those included by default with TelemFFB. When an aircraft is loaded, the default profile will be used if there is no user defined profile
-
-- **User Aircraft**
-
-    - User Aircraft are the base profile for user created aircraft entries. When you use the new aircraft wizard, either dynamically when a new aircraft is loaded or via the button on the profile manager page, a new "User Aircraft" entry will be created.
-    - These behave just like profiles and can be modified, deleted, exported and cloned
-
-- **Settings Profile**
-
-    - Settings Profiles are unique sets of settings for a given aircraft. You can create multiple settings profiles and easily switch between them either by setting them active from the profile manager, or by selecting them from the profile drop down on the main page in the application status area
+- **Built-in** - These profiles ship with TelemFFB. An aircraft uses its built-in profile until you activate another one. You cannot edit, delete, or export a built-in profile, but you can clone it and edit the copy.
+- **User Aircraft** - The New Aircraft Wizard creates this entry when you add an aircraft. It is the base profile for that aircraft. You can edit, delete, export, and clone it like any settings profile.
+- **Settings Profile** - A named set of settings for an aircraft. You can create several for one aircraft. To switch between them, activate one here, or select it in the **Active Profile** list in the [Application Status Area](ui-overview.md#application-status-area).
 
 ### Managing Profiles
-There are various buttons along the right side of the window that are used for managing the profiles. It is possible to multi-select profiles either by click-dragging or by ctrl+click on individual profiles. The action buttons on the right will enable or disable depending on what is available based on the combination of profiles that are selected.
 
-When multiple profiles are selected:
+The buttons on the right act on the selected profiles. To select several profiles, Ctrl+click them or drag across the list. A button is grayed out when it does not apply to the selection. You can also right-click a profile to activate, compare, export, or delete it.
 
-- If any built-in profiles are part of the selection, only the export action is available. However, any selected built-in profiles will be excluded from the resulting export wizard.
-- If there are no built-in profiles selected, only the Delete and Export actions are available.
-- All other actions are only available when a single profile is selected.
+- **Delete** - Deletes the selected user profiles. You cannot delete a built-in profile. If you delete an aircraft's active profile, TelemFFB asks you to choose a new one.
+- **Clone** - Creates a copy of the selected profile under a new name. Select **Make this the active profile** to use the copy immediately.
+- **Activate** - Makes the selected profile the one TelemFFB uses for that aircraft.
+- **Rename** - Renames the selected settings profile. Built-in profiles and User Aircraft entries keep their names.
+- **Edit** - Opens the selected user profile in the [Offline Editor](settings-model.md#offline-editor).
+- **Compare** - See [Comparing Profiles](#comparing-profiles).
+- **Export** and **Import** - See [Exporting Profile(s)](#exporting-profiles) and [Importing Profile(s)](#importing-profiles).
 
-#### Deleting Profile(s)
+### Comparing Profiles
 
-To delete one or more profiles, select the profile(s) that you would like to delete and then press the delete action button. If any of the profiles being deleted are the active profile, you will be prompted to select a new active profile for that aircraft.
+**Compare** shows two profiles of the same aircraft side by side, for one device. The comparison is read-only.
 
-#### Cloning a Profile
+To compare two profiles of the same aircraft, select both and click **Compare**. You can also right-click a profile and select **Compare profiles**. If you select only one profile, TelemFFB compares it with the aircraft's active profile. If the selected profile is already active, TelemFFB picks another profile of the same aircraft. The aircraft needs at least two profiles, counting the built-in one.
 
-To clone a profile, select the single source profile and press the clone action button. Enter a new name for the profile. Optionally, set the "make active" flag in the window to make the newly created profile active for that aircraft.
+![](images/aircraft-profiles/profile-compare.png){ width="923px" height="979px" }
 
-#### Activating a Profile
+Use **Profile A**, **Profile B**, and **Device** to choose what to compare. **Device** defaults to the device of this TelemFFB instance.
 
-To make a profile active, select the desired profile and press the Activate action button.
-
-#### Renaming a Profile
-
-To rename a profile, select the desired settings profile and press the Rename action button. Note that Built-in and User Aircraft profile types cannot be renamed.
-
-#### Editing a Profile
-
-To edit a profile, select the desired profile entry and press the Edit action button. This will put TelemFFB into offline editing mode and load that aircraft profile in the editor window.
+- Amber highlights a value that the profile sets itself and that differs from the other profile.
+- The built-in profile stores no values of its own, so its whole column shows in italic gray.
+- The list includes settings that the Settings tab hides because a parent setting is disabled.
 
 ### Exporting Profile(s)
 
-To export one or more profiles, first select the profiles that you would like to export and then choose the Export action button. This will load the export wizard dialog:
+To export profiles, select them and click **Export** to open the export wizard. The wizard skips any built-in profiles in the selection.
 
 ![](images/aircraft-profiles/export-dialog.png){ width="334px" height="474px" }
 

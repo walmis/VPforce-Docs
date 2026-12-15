@@ -15,7 +15,7 @@ BMS sits between the sim categories. The game supports native FFB with a limited
 
 Internally, BMS uses the same aircraft effect implementations as DCS, driven by the shared-memory telemetry. The [BMS settings directory](effects-sim-bms.md) lists everything available.
 
-BMS's own native FFB effects can also be captured and rendered through TelemFFB with the [DirectInput Tap](dinput-tap.md), which adds a per-type enable and gain for each of the game's effects.
+The [DirectInput Tap](dinput-tap.md) can also capture BMS's native FFB effects and render them through TelemFFB. It adds an enable and a gain for each type of game effect. While the tap is enabled for BMS, **Game Managed (DirectInput Tap)** is the default joystick spring mode.
 
 ## Notes and Limitations
 

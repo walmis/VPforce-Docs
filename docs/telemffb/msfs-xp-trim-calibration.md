@@ -15,14 +15,14 @@ Calibrate at two or three airspeeds. In flight, TelemFFB blends the stored calib
 - Calibrate in clear, calm weather if you can. Turbulence and gusts disturb the measurements.
 - Be airborne, straight and level, at a stable cruise speed, with the autopilot **off**. 
 - If a hardware device controls the elevator trim **axis** in the sim, unbind or disconnect it. It can fight TelemFFB for the trim during the run. A VPforce trim wheel is the exception; TelemFFB pauses it for you.
-- **Axis Control** and **Trim / AP Following** must be enabled for the aircraft (see [Trim & Autopilot Following](msfs-xp-trim-following.md)). A calibration can run without them, but the result has no effect in flight. The tool shows a warning banner when either is off.
+- Enable **Trim Following** for the aircraft, and keep **Disable for this device** unchecked (see [Trim & Autopilot Following](msfs-xp-trim-following.md)). A calibration can run without them, but the result has no effect in flight. The tool shows a warning banner when either condition is not met.
 
 ## Opening the Tool
 
 There are three ways to open the tool:
 
 - **Utilities → Elevator Trim Calibration...**
-- On the Settings tab, under **Trim / AP Following → Use Calibrated Trim Curve**, the **Trim Curve Calibration** row has a **Calibrate...** button. It reads **View / Recalibrate...** once the aircraft has a stored calibration.
+- On the Settings tab, under **Trim Following → Use Calibrated Trim Curve**, the **Trim Curve Calibration** row has a **Calibrate...** button. It reads **View / Recalibrate...** once the aircraft has a stored calibration.
 - When you load a fixed-wing aircraft with no stored calibration, the amber prompt **No Trim Calibration Found for this Aircraft** appears above the tabs. Click it to open the tool. The prompt goes away when you save a calibration, and returns if you delete the last one. See [Prompts](ui-overview.md#prompts).
 
 ![The amber No Trim Calibration Found prompt above the tabs](images/msfs-xp-trim-following/trim-cal-prompt.png){ width="600px" }

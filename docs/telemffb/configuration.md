@@ -36,7 +36,7 @@ The dialog's **File** menu backs up and restores the whole configuration:
 
 The **Devices** area holds one **card per device role**: joystick, pedals, collective, trim wheel. Each card carries the device selector, the device's USB IDs, a display name field, and its launch controls: the master-instance marker, the card's auto-launch switch, and a **Window Mode** selection (Normal, Minimized, or Headless). A global **Enable Auto-Launch** switch sits above the cards. The joystick card can hold up to three devices for per-aircraft switching.
 
-[Devices & Instances](devices-instances.md) covers the cards, auto-assignment, multiple joysticks, and the launch options in detail. When a DirectInput device holds a role, its row also carries the axis and force-direction controls described in [DirectInput Devices](devices-instances.md#directinput-devices).
+[Devices & Instances](devices-instances.md) covers the cards, auto-assignment, multiple joysticks, and the launch options in detail. A row with a DirectInput device also has the axis inversion, the spring and direction corrections, and the effect limit. See [DirectInput Devices](devices-instances.md#directinput-devices).
 
 ### Device Settings
 
