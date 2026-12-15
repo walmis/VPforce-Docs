@@ -19,6 +19,7 @@ The master selector for how the centering spring behaves. The available modes de
 - For a **collective**, the modes are *No Spring* and *Hardware Force Trim*; see [Collective Spring Mode](msfs-xp-helicopters.md#collective-spring-mode).
 - **Advanced Dynamic** is configured through its own curve editor; see [Advanced Spring & G-Force Curves](spring-curves.md). The curves can also [follow a telemetry item](spring-curves.md#driving-the-curves-from-a-telemetry-item) in place of airspeed.
 - **Force Trim** (helicopters and gliders) holds the stick where you release the trim button; see [Helicopter Force Trim](msfs-xp-helicopters.md#helicopter-force-trim). Many gliders have a lever-actuated trim system that works the same way, which is why the aileron/elevator force-trim options exist for gliders too.
+- **MOZA Force Sensing** appears only for a MOZA AB9 base connected through DirectLink. See [Force Sensing Mode](https://directlink.flyfrisby.com/docs/devices/moza-ab6-ab9#force-sensing-mode-ab9) in the DirectLink documentation.
 
 <!-- telemffb-effect name=spring_mode part=table -->
 
