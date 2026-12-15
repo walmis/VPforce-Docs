@@ -187,7 +187,7 @@ Newer versions of the HPG helicopters have more options that assist with FFB imp
 
 Force Mode is an experimental hands on/off detection for the HPG Class aircraft. It needs Rhino firmware v1.0.18 or later. It is under the joystick's Force Trim spring mode. When you enable it, its settings replace the hands-on and hands-off deadzones.
 
-![](images/msfs-xp-helicopters/force-mode.png){ width="488px" height="263px" }
+![The Force Mode settings](images/msfs-xp-helicopters/force-mode.png){ width="847px" }
 
 Force Mode reads the axis force output as a percentage of maximum. That shows whether your hands are on the controls more precisely than stick deflection alone.
 
@@ -228,8 +228,11 @@ The Taog AS365 N2, AS365 F/N, HH65A, and HH65B ship with profiles on the **FFBAp
 - When the aircraft reports a loss of hydraulic assist, TelemFFB plays it through the [Low Hydraulic Pressure Effect](effects-mechanical.md#low-hydraulic-pressure-effect-experimental). Enable that effect to feel it.
 - The handles of **Fly Through Deadzone** and **Fly Through Release Deadzone** show the live deviation from the trim position. On a device with two axes, they show the larger of the two. The **Fly Through Deadzone** handle turns green while the deviation is above the deadzone. The **Fly Through Release Deadzone** handle turns green while the deviation is below it.
 - A **Feet On Switch** bound on the pedals sets pedal fly-through in place of the deadzones.
+- **Fly Through Force Mode** compares the fly-through deadzones with the device force, in place of the deviation from the trim position. It needs force telemetry, which only VPforce devices report. On another device, TelemFFB uses the deviation and shows an error.
 
 ![The fly-through deadzone sliders](images/msfs-xp-helicopters/live-fly-through-ffb-api.png){ width="830px" }
+
+![The Fly Through Force Mode setting and its tooltip](images/msfs-xp-helicopters/ffb-api-force-mode.png){ width="507px" }
 
 The settings are under **Basic Settings**; see [FFB API Spring Gains](effects-basic.md#ffb-api-spring-gains) and the sections after it.
 
