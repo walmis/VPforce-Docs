@@ -49,6 +49,8 @@ Some DCS modules (AV-8B, MiG-19) do not implement native FFB trim following. Thi
 
 Pedal force trim is available for helicopters in DCS, MSFS, and X-Plane. To use it, set **Pedal Spring Mode** to **Hardware Force Trim** on the pedals instance. A spring then holds the pedals at their trimmed position.
 
+![The pedal force trim settings](images/msfs-xp-helicopters/pedal-force-trim.png){ width="650px" }
+
 - **Trim Release Button** - While you hold this button, the pedals move freely. When you let go, the spring holds the pedals where they are.
 - **Trim Reset Button** - Moves the trimmed position back to center.
 - **Trim ⇦** and **Trim ⇨** - While you hold one of these buttons, the trimmed position moves to the left or to the right. They work like a beep trim switch, so you can trim in small steps.
