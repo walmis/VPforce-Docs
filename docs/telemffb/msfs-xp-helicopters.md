@@ -113,19 +113,24 @@ As part of this implementation, there are certain requirements and recommended s
 
 **TelemFFB Settings:**
 
-- **Axis Control** must be enabled.
+- Keep **Disable for this device** unchecked on the joystick and on a VPforce powered collective.
 
-    - This is required for both the Cyclic axes and the Collective axis (if you are using a VPforce powered Collective)
     - You must UNBIND the axes in MSFS
 
-- **Force Trim** must be enabled
+- **Spring Mode** must be **Force Trim**, the default for the HPG profiles.
 
-    - you must also set your force trim binding in the force trim sub-configuration in TelemFFB
+    - Bind **Force Trim Release Button** under it
 
-- **Cyclic**
+- **Cyclic**, under the Force Trim spring mode:
 
-    - **Hands-On Deadzone**
-    - **Hands-Off Deadzone**
+    - **Hands On Deadzone**
+    - **Hands Off Deadzone**
+    - Each slider shows the live stick deviation and turns green while the deviation is past that deadzone. **Force Mode** replaces both deadzones; see [Force Mode](#force-mode-experimental).
+- **Pedals**, under the Force Trim spring mode:
+
+    - **Feet On Deadzone**
+    - **Feet Off Deadzone**
+    - When **Trim Release Button** is bound, the button alone sets feet on and feet off. TelemFFB then hides the two deadzones.
 - **Collective**
 
     - **Collective AP Spring Gain**
@@ -170,7 +175,7 @@ Newer versions of the HPG helicopters have more options that assist with FFB imp
 
 ### Force Mode (Experimental)
 
-Force Mode is an experimental hands on/off detection for the HPG Class aircraft. It needs Rhino firmware v1.0.18 or later.
+Force Mode is an experimental hands on/off detection for the HPG Class aircraft. It needs Rhino firmware v1.0.18 or later. It is under the joystick's Force Trim spring mode. When you enable it, its settings replace the hands-on and hands-off deadzones.
 
 ![](images/msfs-xp-helicopters/force-mode.png){ width="488px" height="263px" }
 
@@ -192,7 +197,7 @@ Rather than a hard hands-off threshold, it uses a time based hysteresis. This pr
     - Recommended value: 500ms
     - The time, in milliseconds, after hands-on has been triggered, that the force must be ***below*** the force threshold in order to trigger hands-off
 
-- **Debug Logging:**
+- **Force Mode Debug Logging:**
 
     - Logs the hands on/off state on every simulation frame. Useful when fine tuning the threshold value
 
